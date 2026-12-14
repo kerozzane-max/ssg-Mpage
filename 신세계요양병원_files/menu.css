@@ -1,0 +1,143 @@
+.d_clear{clear:both}
+/*pc*/
+@media all and (min-width:980px) {
+		/*body.scroll #header .bg{opacity:1;transition:.5s; opacity:0.9}
+body.lnb_over #header .bg{border-bottom:1px solid #f0f0f0}*/
+.d_container{max-width:1200px;margin:0 auto}
+	body.pc{min-width:900px}
+	body.scroll #header .bg{background:url('../images/common/trans_bg.png');opacity:1;transition:.5s}
+	body.scroll #hs1 {display:none;}
+	#header{position:fixed;z-index:999;width:100%; border-bottom:1px solid #ccc}
+	#header .bg{position:absolute;left:0;top:0;width:100%;height:100%;background:url('../images/common/trans_bg.png'); opacity:0.9; transition:.5s}	
+	#hs1{height:36px; background:#6d6a60; position:relative; height:36px; overflow:hidden}
+	#d_gnb{float:right}
+	#d_gnb li{float:left;border-right:0px solid #fff}
+	#d_gnb li:last-child{border-left:0px solid #747474}
+	#d_gnb li a{display:block;height:100%;text-align:center;padding:0 25px;line-height:36px;color:#fff; font-size:13px}
+	#d_gnb li.d0 a{background:url('') no-repeat 22% center #ffde00;text-indent:0;  color:#333}
+	#d_gnb li.d0 a:before {content:""; background:url('../images/common/kakao-ch.png') no-repeat; background-size:cover; display:inline-block; width:35px; height:35px; margin-right:5px; vertical-align:middle}
+	#d_gnb li.d1 a{background:url('') no-repeat 0 center #0888c8;text-indent:0px}
+	#d_gnb li.d2 a{background:url('') no-repeat 0 center #b0c940;text-indent:0}
+	#d_gnb li.d3 a{background:url('') no-repeat 0 center #5c5746;text-indent:0px;}
+
+	
+	#hs2{/*background:#fff;*/ position:relative;}
+    #hs2 h1{float:left; width:20%; padding:25px 0 0 15px}
+	#hs2 h1 a {display:inline-block; padding:0}
+	#hs2 h1 a img {width:100%; max-width:196px; vertical-align:middle}
+	#d_lnb_bg{position:absolute;left:0;top:100px;width:100%;background:url('../images/common/trans_bg.png'); opacity:0.9; height:0;overflow:visible !important}
+	body.scroll 	#d_lnb_bg {opacity:1; background:url('../images/common/trans_bg_blue.png'); }
+	#d_lnb_bg .shadow{position:absolute;left:0;width:100%;height:15px;bottom:-15px;background:url('../images/common/lnb_shadow.png') repeat-x;display:none}
+	#d_lnb_bg > .d_container{overflow:hidden;height:100%}
+	#d_lnb_bg .thumb{padding:40px 40px}
+
+	body.lnb_over #d_lnb_bg .shadow{display:block}
+
+	#d_lnb_btn{display:none}
+
+	#d_lnb{width:80%; float:left; height:100px;}
+	#d_lnb li{ font-family: 'nsk'; font-weight:300; position:relative;float:left;text-align:center;}	
+	#d_lnb li {/*width:170px;*/ width:14.28%;}
+	#d_lnb li > a{display:block;font-size:18px;color:#505050;line-height:100px;/*width:160px;*/ text-align:center; padding-left:0px}
+	#d_lnb li > a:hover,
+	#d_lnb li.on > a{font-weight:400;}
+	/*body.scroll 		#d_lnb li > a {color:#fff;}*/
+	#d_lnb li.on .sub{}
+	#d_lnb li .sub{position:absolute;width:100%;top:100px;height:0;overflow:hidden;}
+ 	#d_lnb li .sub dl{padding:10px 20px 0 15px;text-align:left;border-left:1px solid #f0f0f0;height:205px;}
+	body.scroll 	#d_lnb li .sub dl {border-left:1px solid #468bb5;}
+	#d_lnb li:first-child .sub dl{border-left:none}
+	#d_lnb li .sub dd{}
+	#d_lnb li .sub dd a{display:block;padding:5px 0;font-size:14px;color:#505050; font-weight:300; line-height:16px; text-align:center; letter-spacing:-1px}
+	#d_lnb li .sub dd a:hover{font-weight:400;}
+	body.scroll 		#d_lnb li .sub dd a{color:#fff;}
+	#d_lnb_mask{display:none}
+
+}
+
+
+/*mobile*/
+@media all and (max-width:979px) {
+	
+	#header{position:fixed;z-index:9999;width:100%;height:65px; top:0; /*box-shadow:1px 1px 1px 0 #777*/}
+	#header .bg{position:absolute;left:0;top:0;width:100%;height:100%;background:#fff;opacity:1;transition:.5s}
+	body.mo{}
+	body.lnb_on{overflow:hidden}
+	body.lnb_on #d_lnb_mask{position:fixed;left:0;top:0;width:100%;height:100%;background:url('../images/common/body_bg.png');z-index:990}
+
+	#d_gnb{position:fixed;left:-100%;top:0;height:65px;width:80%;background:#f5f5f5;z-index:991}
+	#d_gnb li{float:left;width:50%}
+	#d_gnb li a{display:block;height:65px;text-align:center;font-size:1em;line-height:65px;color:#fff}
+	#d_gnb li.d0 a{background:url('') no-repeat 22% center #ffde00;text-indent:0}
+	#d_gnb li.d1 a{background:url('') no-repeat 22% center #0888c8;text-indent:0}
+	#d_gnb li.d2 a{background:url('') no-repeat 18% center #b0c940;text-indent:0;color:#fff;}
+ #d_gnb li.d3{display:none}
+	#d_gnb .close{position:absolute;right:-50px;top:0px;width:50px;height:50px;cursor:pointer}
+	#d_gnb .close:after{font-family:'FontAwesome'; color:#ccc; font-size:30px; margin-left:7px; content:'\f00d'; line-height:50px;}
+
+	#hs2{position:relative;padding:10px 0; background:#ffffff; border-bottom:1px solid #e6e6e6}
+	#hs2 h1{text-align:center; display:block; padding:0;}
+	#hs2 h1 a {display:inline-block;}
+	#hs2 h1 a img {max-width:192px;}
+
+	#d_lnb_bg{display:none}
+	#d_lnb_btn{position:absolute;left:10px;top:16px;cursor:pointer}
+	
+	
+
+	#d_lnb{position:fixed;left:-100%;top:65px;width:80%;height:100%;overflow:auto;background:#f5f5f5;z-index:991}
+	#d_lnb h2{position:relative;text-align:center;color:#333;padding:20px 0;border-bottom:1px solid #ddd}
+	#d_lnb h2 .close{position:absolute;right:10px;top:10px;cursor:pointer}
+	#d_lnb h2 .close img {max-width:65px;}
+
+	#d_lnb ul{height:100%;overflow:auto}
+	#d_lnb li{border-bottom:1px solid #ddd;background:#fff}
+	#d_lnb li > a{display:block;padding:15px 30px;font-size:1.1em;font-weight:500; }
+	#d_lnb li > a:before{font-family:'FontAwesome'; position:absolute; right:0px; color:#ccc; font-size:24px; margin-right:15px; content:'\f078';}
+	#d_lnb li.on > a{color:#fff; background:#5c5746; font-weight:600; border-bottom:1px dashed rgba(255,255,255,0.3);}
+	#d_lnb li.on > a:after{font-family:'FontAwesome'; position:absolute; right:0px; color:#ffffff; font-size:24px; margin-right:15px; content:'\f068';}
+	#d_lnb li.on > a:before{content:''}
+	#d_lnb li .sub{background:#5c5746;display:none;padding:10px 0 20px}
+	#d_lnb li.on .sub{display:block;height:auto !important}
+	#d_lnb li .sub dl{}
+	#d_lnb li .sub dd a{display:block;padding:3px 30px;font-size:15px; color:#ffffff}
+	#d_lnb li .sub dd a:hover{font-weight:600}	
+	.icon-bar {display: block; margin-top: 4px; width: 30px;height: 5px; border-radius: 1px;background: #626366;}
+
+	.kakao {position:absolute; right:1em; top:1em}
+	.kakao a {width:40px; height:40px; line-height:50px; background:#ffde00; padding:5px; color:#333; font-size:12px; display:block; border-radius:100%; text-align:center; vertical-align:middle }
+	.kakao a span {display:none;letter-spacing:-9999px}
+	.kakao a:before {content:""; background:url('../images/common/kakao-ch.png') no-repeat; background-size:cover; display:inline-block; width:30px; height:30px; margin:0 auto;}
+}
+
+
+
+/*¿ìÃø Äü¸Þ´º*/
+#floatMenu {display:none; position: absolute; right:50px;top: 200px; z-index:990; background:#363636; border-radius:4px; color:#fff}
+#floatMenu ul li {margin:8px 0 1.2em 0; position:relative}
+#floatMenu ul li:after {content:""; width:98%; height:1px; position:absolute; left:50%; bottom:-0.666em;  transform: translateX(-50%); background-color:rgba(255,255,255,0.1)}
+#floatMenu ul li:last-of-type {margin:0 0 8px 0}
+#floatMenu ul li:last-of-type:after {display:none}
+#floatMenu ul li a {display:block; font-size:0.813em; text-align:center; color:#fff; padding: 0 8px}
+#floatMenu ul li a:before {content:""; background-size: cover !important; display:block; width:50px; height:50px; margin:0 auto}
+
+#floatMenu ul li:nth-of-type(1) a:before {background:url('../images/common/quickIcon1.png') no-repeat;}
+#floatMenu ul li:nth-of-type(2) a:before {background:url('../images/common/quickIcon7.png') no-repeat;}
+#floatMenu ul li:nth-of-type(3) a:before {background:url('../images/common/quickIcon5.png') no-repeat;}
+#floatMenu ul li:nth-of-type(4) a:before {background:url('../images/common/quickIcon6.png') no-repeat;}
+#floatMenu ul li:nth-of-type(5) a:before {background:url('../images/common/quickIcon2.png') no-repeat;}
+#floatMenu ul li:nth-of-type(6) a:before {background:url('../images/common/quickIcon4.png') no-repeat;}
+#floatMenu ul li:nth-of-type(7) a:before {background:url('../images/common/quickIcon4.png') no-repeat;}
+#floatMenu ul li p.kakaoF {font-size:11px; color:#fff200;font-weight:400; text-align:center; line-height:1.2em; letter-spacing:0.03em}
+#floatMenu ul li p.kakaoF span {display:block}
+
+
+@media all and (min-width:1024px) {
+#floatMenu {display:block;}
+
+}
+
+
+@media all and (min-width:2000px) {
+.d_container{max-width:2000px;}
+}

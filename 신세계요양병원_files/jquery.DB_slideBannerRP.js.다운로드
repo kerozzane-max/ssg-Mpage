@@ -1,0 +1,195 @@
+/*********************************************************************************
+플러그인 : jquery.DB_slideBannerRP.js
+제작 : http://designblack.com
+*********************************************************************************/
+(function($){
+	$.fn.DB_slideBannerRP=function(options){
+		var opt={
+			speed:300,
+			autoRollingTime:6000
+		};
+		$.extend(opt,options);
+		return this.each(function(){
+			var $this=$(this);
+			var $img=$this.find('.img');
+			var $li=$img.find('li');			
+			var $prev=$this.find('.prev');
+			var $pause=$this.find('.pause');
+			var $next=$this.find('.next');
+            var $page=$this.find('.page');
+            var $page_current=$page.find('.current');
+            var $page_total=$page.find('.total');
+			var len=$li.length;
+            $page_current.text('1');
+            $page_total.text(len);
+
+			 //높이값제어
+            var $win=$(window);
+            var $thumb=$img.find('.thumb');
+            $win.resize(function(){
+                resize();				
+            });
+            function resize(){
+                if($this.width()<1000){
+                    $this.height($this.width()*1.2)        
+                }else{
+                     $this.height('auto')      
+                }					 
+            };
+			
+            resize();
+            setTimeout(resize,100)
+			setTimeout(resize,1000)
+			if(len==1){
+				$prev.hide();
+				$next.hide();
+				$pause.hide();
+				return;
+			}
+			var $btn=$this.find('.btn');
+			if($btn.find('li').length==0){
+				for(var i=0;i<len;i++){
+					$btn.append('<li>'+(i+1)+'</li>');
+				}
+			};
+			var $btn=$this.find('.btn li');
+			var current=0;
+			var oldCurrent=0;
+			var speed=opt.speed;
+			var autoRollingTime=opt.autoRollingTime;
+			
+			var dir="next";
+			var mOver=0;
+
+
+
+            var reClick=1;
+			var timerId;
+			
+            //자동배치
+            $li.eq(0).nextAll().css({'left':'100%','display':'block'});
+			$li.eq(0).addClass('on');
+            
+            
+            //이미지를 추가해서 높이값을 자동으로 책정하도록 함
+			$bgLi=$this.find('.bg li');
+
+            var _bg=$bgLi.eq(0).css('background-image').split('(')[1].split(')')[0];  //사파리
+			if(_bg.split('"').length>1){
+				_bg=_bg.split('"')[1];  //익스,크롬
+			}
+           $this.find('.dumy').append('<img src="'+_bg+'">');
+            
+
+           
+
+
+            $this.bind('mouseenter',function(){
+                $this.addClass('on');
+            }).bind('mouseleave',function(){
+                $this.removeClass('on');
+            });
+
+            
+			$btn.eq(current).addClass('on');
+			$btn.bind('click',function(){
+				var _index=$btn.index($(this));
+				if(_index>current){
+					dir="next";
+				}else{
+					dir="prev";
+				}
+				if(current!=_index){
+					current=_index;
+					changeSlide();
+				}
+				mOver=1;
+			});
+
+			$prev.bind('click',function(){
+                if(reClick){
+                    dir="prev";
+                    current--;
+                    if(current<0){
+                        current=len-1;
+                    }
+                    mOver=1;
+                    reClick=0;
+                    changeSlide();                    
+                }
+			});
+			$next.bind('click',function(){
+                if(reClick){
+                    dir="next";
+                    current++;
+                    if(current>len-1){
+                        current=0;
+                    };
+                    mOver=1;
+                    reClick=0;
+                    changeSlide();                    
+               }
+			});
+			$pause.bind('click',function(){
+				$(this).toggleClass('on');
+				if($(this).hasClass('on')){
+					clearInterval(timerId);					
+				}else{
+					timerId=setInterval(autoRolling,autoRollingTime);
+				};
+			});
+
+			function changeSlide(){	
+                //img slide
+				var _new=$li.eq(current);
+				var _old=$li.eq(oldCurrent);
+                if(dir=="next"){
+                    _new.css('left','100%').stop().animate({'left':'0'},speed,'easeInOutExpo');
+                    _old.css('left','0').stop().animate({'left':'-100%'},speed,'easeInOutExpo',function(){reClick=1});
+                }else{
+                    _new.css('left','-100%').stop().animate({'left':'0'},speed,'easeInOutExpo');
+                    _old.css('left','0').stop().animate({'left':'100%'},speed,'easeInOutExpo',function(){reClick=1});
+                }
+                $li.removeClass('on');
+				_new.addClass('on');
+
+                
+                //bg fade
+                var _newBg=$bgLi.eq(current);
+				var _oldBg=$bgLi.eq(oldCurrent);                
+				_newBg.stop(true,true).fadeIn(speed);
+				_oldBg.stop(true,true).fadeOut(speed);
+                
+		        $bgLi.removeClass('on');
+				_newBg.addClass('on');
+				
+                
+				//btn
+				$btn.removeClass('on');
+				$btn.eq(current).addClass('on');
+				//
+				oldCurrent=current;
+                
+                //
+                $page_current.text(current+1);
+			};
+
+			function autoRolling(){
+				if(mOver==0){
+					dir="next";
+					current++;
+					if(current>=len){
+						current=0;
+					};
+					changeSlide();
+				};
+				mOver=0;
+			};
+			timerId=setInterval(autoRolling,autoRollingTime);
+		});			
+		
+	};			
+})(jQuery);
+
+
+	

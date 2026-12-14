@@ -1,0 +1,120 @@
+$(document).ready(function(){
+	
+	$('.onlynumdat').bind('input', function(e){$(this).val( $(this).val().replace(/[^0-9.]/gi,'') );	});
+	$('.onlynum').bind('input', function(e){$(this).val( $(this).val().replace(/[^0-9]/gi,'') );	});
+
+	(function(){
+			var $window=$(window);
+			var $body=$('body');			
+			var $lnb=$('#d_lnb');
+			var $gnb=$('#d_gnb');
+			var $bg=$('#d_lnb_bg');
+			var $li=$lnb.find('li');
+			var $dd=$lnb.find('dd');
+			var $sub=$lnb.find('.sub');
+			var $lnb_btn=$('#d_lnb_btn , #d_gnb .close, #d_lnb_mask');
+			var winWidth=$window.width();
+			var current=0;
+			var speed=300;
+			var subHeight=$sub.find('dl').height();
+			var inflection=769;           //해상도변곡점
+			var scrollTop=0;
+
+			
+			//scrollTop
+			$(document).scroll(function(){
+				
+				scrollTop=$window.scrollTop();
+				if(scrollTop>1){
+					$body.addClass('scroll');
+				}else{
+					$body.removeClass('scroll');
+				}
+			})  
+
+			//event
+			$li.bind({
+				//pc 오버,아웃
+				mouseenter:function(){
+					if(winWidth>=inflection){
+						$body.addClass('lnb_over');
+						$(this).addClass('on');
+                        subHeight=$sub.find('dl').height();
+						$sub.stop().animate({'height':subHeight},speed);
+						$bg.stop().animate({'height':subHeight},speed);
+					}
+
+				},
+				mouseleave:function(){
+					if(winWidth>=inflection){
+						$body.removeClass('lnb_over');
+						$(this).removeClass('on');
+						$sub.stop().animate({'height':0},speed);
+						$bg.stop().animate({'height':0},speed);
+					}
+				},
+				//모바일클릭
+				click:function(){			
+					if(winWidth<inflection){
+						if(current!=$li.index($(this))){
+							$li.removeClass('on');
+						}
+						current=$li.index($(this));				
+						$(this).toggleClass('on');
+					
+					}
+				}
+			});
+			$sub.bind('click',function(e){
+				//e.stopPropagation();
+			});
+
+			$lnb_btn.bind('click',function(){
+				$body.toggleClass('lnb_on');
+				if($body.hasClass('lnb_on')){
+					$lnb.css({'left':'-100%'}).stop().animate({'left':0},speed);
+					$gnb.css({'left':'-100%'}).stop().animate({'left':0},speed);
+				}else{
+					$lnb.css({'left':'0'}).stop().animate({'left':'-100%'},speed);
+					$gnb.css({'left':'0'}).stop().animate({'left':'-100%'},speed);
+					$li.removeClass('on');
+
+				}
+			});
+		 
+			
+			//body class 분기
+			function setBodyClass(_b){
+				//jquery scroll사이즈를 반영못함
+				
+				winWidth=window.innerWidth;
+				if(winWidth==null){
+					winWidth=$window.innerWidth();
+				}
+
+					
+				if(winWidth>=inflection){
+					$body.addClass('pc');
+					$body.removeClass('mo');
+					//$lnb.height('auto');
+
+				}else{
+					$body.addClass('mo');
+					$body.removeClass('pc');
+					//$lnb.height($window.outerHeight()-$lnb.position().top+scrollTop);
+				}
+				//$li.removeClass('on')
+				
+				
+			};
+			setBodyClass();
+
+			$window.resize(function(){
+				setBodyClass();		
+			});
+
+			//로딩딜레이로 높이값 반영이 안되는현상 제거
+			setTimeout(setBodyClass,1000);
+	})();
+
+});

@@ -1,0 +1,229 @@
+/* 웹폰트 CSS */
+@import url(nanumsmyeongjo.css);
+@import url(notosanskr.css);
+
+
+
+
+* {margin:0;padding:0;box-sizing:border-box;-webkit-text-size-adjust:none;-moz-text-size-adjust:none;-ms-text-size-adjust:none;-o-text-size-adjust:none;text-size-adjust:none;-webkit-touch-callout:none; }
+a[href="tel"] {color:inherit !important; text-decoration:none;}
+input[type="submit"]{-webkit-appearance: none; -webkit-border-radius:0}
+html {overflow-x:hidden;}
+body, html{font-family:'nsk','Dotum','arial','sans-serif'; font-size:14px; font-weight:300; letter-spacing:-0.045em;}
+
+/* common reset */
+html,body,div,span,object,h1,h2,h3,h4,h5,h6,p,a,abbr,address,cite,em,img,strong,dl,dt,dd,ol,ul,li,
+fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td,article,aside,canvas,
+details,embed,figure,figcaption,footer,header,hgroup,menu,nav,section,summary,audio,video
+{margin:0;padding:0;border:0;font-size:100%;/*font:inherit;*/vertical-align:baseline;}
+body{line-height:1;/*word-wrap:break-word;word-break:break-all*/}
+h1,h2,h3,h4,h5,h6{font-weight:normal;font-size:100%}table{border-collapse:collapse;border-spacing:0}
+img{max-width:100%;border:0;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+strong {font-weight:normal;}
+ol,ul{list-style:none}
+html,body{width:100%; height:100%;margin:0;padding:0; /*overflow-x:hidden;*/ color:#767676;line-height:140%;}
+dl,dt,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,form,fieldset,input,textarea,p,blockquote{margin:0;padding:0}
+table{border-collapse:collapse;border-spacing:0}
+address,caption,cite,code,dfn,em,var{font-style:normal;font-weight:normal}
+ol,ul,li{list-style:none}
+h1,h2,h3,h4,h5,h6{font-size:100%;font-weight:normal}
+abbr,acronym{border:0}
+hr{display:none;clear:both}
+legend,caption{visibility:hidden;overflow:hidden;position:absolute;width:0;height:0;margin:0;padding:0;line-height:0; display:none; letter-spacing:-9999px}
+img,fieldset{border:0 none}
+label{cursor:pointer}
+a{color:#666}
+a:link,a:visited{text-decoration:none}
+a:hover,a:active{text-decoration:none;}
+select{height:22px}
+article,aside,details,figcaption,figure,footer,header,hgroup,menu,nav,section{display:block}
+audio[controls],canvas,video{display:inline-block;*display:inline;*zoom:1}
+audio:not([controls]){display:none;height:0}
+acronym,abbr{cursor:help}abbr[title]{border-bottom:1px dotted}
+ul,ol{list-style:none;list-style-image:none}
+blockquote,q{quotes:none}
+blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}
+label,select,input,button{vertical-align:middle}button{border:0;cursor:pointer}
+button,input,select,textarea{margin:0;font-size:100%;vertical-align:baseline;vertical-align:middle}
+button,input{overflow:visible;line-height:normal}
+button,select{text-transform:none}
+button[disabled],html input[disabled]{cursor:default}
+button,html input[type="button"],input[type="reset"],input[type="submit"]{overflow:visible;cursor:pointer;-webkit-appearance:none}
+button::-moz-focus-inner,input::-moz-focus-inner{border:0;padding:0}input[type="search"]{-webkit-appearance:textfield;-moz-box-sizing:content-box;-webkit-box-sizing:content-box;box-sizing:content-box}input[type="search"]::-webkit-search-cancel-button,input[type="search"]::-webkit-search-decoration{-webkit-appearance:none}input[type="checkbox"],input[type="radio"]{box-sizing:border-box}
+select{margin:0;padding:0;border:1px solid #ccc;box-sizing:border-box;line-height:1}
+img{max-width:100%;border:0;vertical-align:top;-ms-interpolation-mode:bicubic}
+
+
+/*  Form and Button  */
+
+form{margin:0;}
+fieldset{margin-left:0;margin-right:0;padding:0;}
+legend { position: absolute !important;left: -9999px;width: 1px;height: 1px;font-size: 0;line-height: 0;overflow: hidden; color:#fff}
+.blind { position: absolute !important;left: -9999px;width: 1px;height: 1px;font-size: 0;line-height: 0;overflow: hidden;}
+
+a[class*='button'],
+button,
+button[class*='button'],button[type='reset'], /*  */
+html input[type='button'], /*  Avoid [Android4.2.2]bug)  */
+input[type='reset'],
+input[type='text'],input[type='password'],input[type='file'],
+input[type='email'],input[type='number'],input[type='search'],input[type='tel'],input[type='url'],
+input[type='radio'],input[type='checkbox'],
+textarea,
+[action] textarea,
+select,
+[action] select{
+	display:inline-block;
+	box-sizing:border-box; /* [IE8+] */
+	max-width:100%;
+	height:2.571em; /*  =(36/14)px */
+	margin-top:.333em;margin-bottom:.333em;
+	padding:0;
+	border-radius:4px; 
+	line-height:normal; /* 2.429=((36-2)/14)px */
+	vertical-align:middle;
+	text-decoration:none !important;
+}
+input[type='radio']{ /* [SF]fix */
+	border-radius:9999px;
+}
+
+input[type='number'] {width:auto;}
+
+/* Button */
+input[type='image']{margin-top:.333em;margin-bottom:.333em;vertical-align:middle;} /* 20160708 */
+html input[type='button'], /*  Avoid [Android4.2.2]bug */
+input[type='reset'],
+button,
+button[class*='button'],button[type='reset'], /*  */
+a[class*='button']{-webkit-border-radius:0;-webkit-appearance:none;
+	padding:.548em .786em; /*  (((36-2)/14)-1.333)/2) (((36-14)/2)/14) */
+	border:1px solid #999;
+	background-color:#eee;
+	color:#333;
+	line-height:1.333;
+	white-space:nowrap;
+}
+
+input[type='text'],input[type='password'],input[type='file'],
+input[type='email'],input[type='number'],input[type='search'],input[type='tel'],input[type='url'],
+textarea,
+[action] textarea{ /*  */
+	-webkit-border-radius:4px;-webkit-appearance:none;
+	padding:0 .2em;
+	border:1px solid #bbb;
+	background-color:#fcfcfc;
+}
+/* if.. has setClassUAver() */
+html.lteIE8 input[type='text'],
+html.lteIE8 input[type='password']{line-height:2;} 
+
+/* [CR][FF][OP] */
+input[type='file']{
+	height:auto;padding-top:.583em;padding-bottom:.583em;border-color:transparent;background-color:#fcfcfc;font-size:.857em /* 12px */;font-family:'맑은 고딕';line-height:1.333;
+}
+/* [IE10+] */
+input[type='file']::-ms-value{height:2.666em;margin:-.666em 0 -.666em -.2em;border:1px solid #ccc;background-color:#fcfcfc;}
+input[type='file']::-ms-browse{height:2.5em;margin:-.555em -.2em -.555em .166em;
+	border:1px solid #999;border-color:#ccc #aaa #999 #bbb;
+	background-color:#eee;
+	background:linear-gradient(180deg, #fff 0, #fff 3%, #eee 3%, #fff 100%);
+}
+
+textarea,
+[action] textarea{ /*  */
+	width:100%;height:8em;line-height:1.333;
+}
+textarea[rows='1']{height:1.444em;}
+textarea[rows='2']{height:2.888em;}
+textarea[rows='5']{height:7.222em;}
+
+select,
+[action] select{ /*  */
+	padding:.45em .2em; /* [IE8]fix */
+	border:1px solid #bbb;
+	background-color:#fcfcfc;
+}
+select[multiple]{height:auto;} /* 20150716 */
+
+input[type='radio'],input[type='checkbox']{
+	box-sizing:content-box; /* [IE8,9]fix */
+	width:1em;height:1em;
+	margin:0;margin-top:0.786em;margin-bottom:0.786em; /* =((36-14)/14/2) */
+	line-height:normal;
+}
+
+.input-s {height:2em !important;}
+
+
+/* Clear Fix */
+.container:before, .container:after{content:'';/* display:table; *//* clear:both; */}
+	
+.clearfix{/* min-height:0; */} 
+.clearfix:before,
+.clearfix:after{content:'';display:table;} /* [IE8+] */
+.clearfix:after{clear:both;}
+
+.block {display:block}
+.nowrap {white-space: nowrap !important;}
+
+/*정렬*/
+.vm {vertical-align:middle;}
+.fRight {float:right;}
+
+/*텍스트*/
+.bluetxt1 {color:#3fa7d2;}
+.redtxt {color:red}
+.greentxt1 {color:#6ab850;}
+.orangetxt {color:#ff6600;}
+.orangetxt2 {color:#d66022;}
+.orangetxt3 {color:#e58c34;}
+.yellowtxt1 {color:#ffcc00;}
+
+b {font-weight:normal;}
+
+
+/*마진패딩*/
+.mT10 {margin-top:10px !important;}
+.mB10 {margin-bottom:10px !important;}
+.secgap {padding:1rem}
+.ver_pc {display:none !important}
+.ver_mobile {display:block !important}
+
+
+
+
+/* Tablet용 CSS */
+@media all and (min-width:768px){
+
+}
+
+@media all and (min-width:980px) {
+.ver_pc {display:block !important}
+.ver_mobile {display:none !important}
+
+}
+
+/* PC용 CSS */
+@media all and (min-width:1024px) {
+
+html, body {line-height: 1.6em;/*height:100%;*/}
+/*listtype*/
+.listtype1 li {background:url(../images/sub/list_icon1.png) no-repeat left 50% !important;}
+/*btn*/
+.btnWrap {text-align:center; margin:30px 0}
+
+
+
+
+}
+
+/* 와이드PC용 CSS */
+@media all and (min-width:1280px) {
+
+
+
+	
+
+}
+

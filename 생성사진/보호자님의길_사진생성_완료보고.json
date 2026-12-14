@@ -1,0 +1,78 @@
+{
+  "task": "01 보호자님의 길 홍보사진 3장 생성",
+  "method": "Built-in image_gen",
+  "guidance_document": "C:\\Users\\User\\Desktop\\병원홍보물\\신세계요양병원 홍보사진 생성 프롬프트 지침.docx",
+  "composition_reference": "C:\\Users\\User\\Desktop\\병원홍보물\\보호자님의 길.png",
+  "existing_files_modified": false,
+  "completion_note": "3개 컷 모두 완성된 첫 생성본을 채택했으며 품질에 따른 재생성은 없었습니다. 컷1은 Orca 재시작 전에 요청한 호출이 중단되어 결과가 없었고 재시작 후 같은 프롬프트를 다시 요청했습니다.",
+  "images": [
+    {
+      "cut": 1,
+      "file": "C:\\Users\\User\\Desktop\\병원홍보물\\보호자님의길_01_투석.png",
+      "prompt": "Use the attached image only as the reference for the composition and the mood; follow the text for uniforms, gowns and equipment. Candid documentary-style photo of a quiet moment during hemodialysis in a Korean long-term care hospital dialysis room. An elderly Korean man in his late 70s wearing a light blue floral patient gown lies in a white electric hospital bed with side rails, upper body slightly raised, a warm beige blanket over his legs, looking up at the nurse with a small calm smile. A Korean female nurse in a dusty pastel pink short-sleeve tunic with thin light-gray trim on the collar and sleeve cuffs, matching pink pants, hair tied back neatly, no cap, wearing a surgical mask, leans in at the left side of the bed, one hand resting gently on his shoulder, the other adjusting the blanket, looking at his face. On the right, a Baxter Artis Physio hemodialysis machine with red blood lines connected toward the patient's forearm, an IV pole beside it. Beige wood-paneled walls, large window with green trees outside and soft afternoon light through sheer curtains. Camera at eye level from the foot of the bed at a 30-degree angle, 50mm lens, shallow depth of field, focus on the nurse's hand and the patient's face. Warm color temperature around 3500K, soft warm indoor lighting with gentle golden tones, natural skin tones, slightly warm whites, not orange, not oversaturated, neutral shadows. Natural human proportions, anatomically correct hands. Subtle expressions, no exaggerated laughter, not looking at the camera. Real photograph, not posed, not stock photo, not 3D render. Horizontal 4:3. No text, no logos.",
+      "completed_generations": 1,
+      "quality_regenerations": 0,
+      "interrupted_generation_requests": 1,
+      "checklist": {
+        "fingers_and_limb_proportions": "육안상 추가 손가락이나 팔 길이 이상 없음; 어깨 위 손의 일부 손가락과 환자 엄지는 접촉/각도상 가려져 전부 개별 확인 불가",
+        "uniform": "분홍 반소매 튜닉, 연회색 트림, 분홍 바지, 마스크, 묶은 머리, 모자 없음",
+        "patient_gown": "연파랑 꽃무늬 확인",
+        "pose_and_action": "간호사 한 손은 어깨, 다른 손은 담요; 환자는 간호사를 봄",
+        "equipment": "우측 투석기와 붉은 혈액 회로, 팔 방향 연결 확인; Baxter Artis Physio의 실제 외형/화면 일치는 검증되지 않음",
+        "text_and_logos": "뚜렷한 가독성 있는 문구/로고/날짜/Demo 없음; 장비 화면에는 아주 작은 비가독 표시가 있음",
+        "warm_tone": "따뜻한 자연스러운 톤, 흰색과 피부색 과도한 주황 없음",
+        "scene_clarity": "투석 장면 즉시 식별 가능",
+        "aspect_ratio": "1448 x 1086, exact 4:3"
+      },
+      "remaining_issues": [
+        "투석기 모델 외형과 화면의 실제 장비 일치 여부는 별도 검토 필요",
+        "가려진 손가락 전체 수는 단정할 수 없음"
+      ]
+    },
+    {
+      "cut": 2,
+      "file": "C:\\Users\\User\\Desktop\\병원홍보물\\보호자님의길_02_감염.png",
+      "prompt": "Use the attached image only as the reference for the composition and the mood; follow the text for uniforms, gowns and equipment. Photorealistic photo taken through a glass partition into an isolation room of a Korean long-term care hospital infection-control ward. Inside, a Korean female nurse wearing a disposable light blue isolation gown, gloves and a surgical mask, hair tied back neatly, stands beside a white electric hospital bed with side rails, calmly checking a small specimen tube in her gloved hands, looking down at the tube. An elderly Korean woman in her 80s wearing a light blue floral patient gown rests in the bed, partly visible, face peaceful and turned slightly toward the nurse. Glass partition with a thin aluminum frame in the foreground, a blank pale yellow precaution card on the glass with no readable writing, beige wood-paneled walls, a small wall-mounted sink, a hand sanitizer dispenser, large window with soft light. Clean, calm and reassuring, not frightening. Camera outside the glass at waist height, slight side angle, 50mm lens, focus on the nurse's hands and the tube, faint reflection on the glass. Warm color temperature around 3500K, soft warm indoor lighting, natural skin tones, slightly warm whites, not orange, not oversaturated, neutral shadows. Natural human proportions, anatomically correct hands with five fingers. Not looking at the camera. Real photograph, not posed, not stock photo, not 3D render. Horizontal 4:3. No text, no logos.",
+      "completed_generations": 1,
+      "quality_regenerations": 0,
+      "interrupted_generation_requests": 0,
+      "checklist": {
+        "fingers_and_limb_proportions": "장갑 낀 손과 팔 길이 육안상 자연스러움; 튜브를 잡아 일부 손가락이 겹쳐 전체 수 개별 확인 제한",
+        "uniform": "하늘색 일회용 격리 가운, 장갑, 수술 마스크, 묶은 머리; 캡/고글 없음; 가운 안 목둘레에 남색 속옷 일부 보임",
+        "patient_gown": "연파랑 꽃무늬 확인",
+        "pose_and_action": "간호사는 검체 튜브를 보며 확인; 환자는 침상에서 간호사 쪽을 봄",
+        "equipment": "유리 칸막이, 얇은 금속 프레임, 세면대, 손소독기, 흰 전동침대 난간 확인",
+        "text_and_logos": "주의 카드는 빈 연노랑; CRE/VRE 등 문구 없음; 뚜렷한 로고/날짜/Demo 없음; 튜브와 모니터에 비가독 세부 표시만 있음",
+        "warm_tone": "컷1과 유사한 따뜻한 실내 톤",
+        "scene_clarity": "유리 밖에서 본 차분한 격리실 장면",
+        "aspect_ratio": "1448 x 1086, exact 4:3"
+      },
+      "remaining_issues": [
+        "격리 가운 안쪽 목둘레에 남색 속옷 일부가 보임(프롬프트의 격리 보호구는 충족)",
+        "장갑과 튜브에 가려진 손가락 전체 수는 단정할 수 없음"
+      ]
+    },
+    {
+      "cut": 3,
+      "file": "C:\\Users\\User\\Desktop\\병원홍보물\\보호자님의길_03_전원.png",
+      "prompt": "Use the attached image only as the reference for the composition and the mood; follow the text for uniforms, gowns and equipment. Candid documentary-style photo of a hospital transfer outside the entrance of a Korean long-term care hospital in the late afternoon. An elderly Korean woman in her 80s with short gray permed hair, wearing a light blue floral patient gown, lies on an ambulance stretcher under a beige blanket, looking up at her daughter with a small gentle smile. Her daughter, a Korean woman in her late 40s with hair in a low bun, wearing a beige knit cardigan and carrying a brown leather shoulder bag and a packed travel bag, leans over the stretcher on the left, one hand holding her mother's hand on the blanket. In the background, a Korean male paramedic in a dark navy uniform walks toward an open white ambulance on the right, back to the camera. Trees with backlit leaves, a plain building entrance softly blurred. Camera at waist height from a 30-degree angle in front, 50mm lens, shallow depth of field, focus on the two joined hands and the mother's face. Warm color temperature around 3500K, gentle golden late-afternoon light, natural skin tones, slightly warm whites, not orange, not oversaturated, neutral shadows. Natural human proportions, anatomically correct hands. Subtle expressions, not looking at the camera. Real photograph, not posed, not stock photo, not 3D render. Horizontal 4:3. No text, no logos, no hospital name or markings on the ambulance.",
+      "completed_generations": 1,
+      "quality_regenerations": 0,
+      "interrupted_generation_requests": 0,
+      "checklist": {
+        "fingers_and_limb_proportions": "맞잡은 손과 팔 길이 육안상 자연스러움; 겹친 손의 일부 손가락은 가려짐",
+        "uniform": "딸은 베이지 니트 카디건, 갈색 숄더백과 여행가방; 구급대원은 남색 복장에 뒷모습",
+        "patient_gown": "연파랑 꽃무늬 확인",
+        "pose_and_action": "딸이 왼쪽에서 어머니 손을 잡고, 어머니는 딸을 봄; 담요와 이동 들것",
+        "equipment": "오른쪽 열린 흰 구급차와 들것 난간 확인",
+        "text_and_logos": "구급차 병원명/문구/로고/기타 가독성 있는 글자 없음",
+        "warm_tone": "부드러운 황금빛 늦은 오후, 자연스러운 피부색",
+        "scene_clarity": "짐을 챙긴 보호자와 전원 장면 식별 가능",
+        "aspect_ratio": "1448 x 1086, exact 4:3"
+      },
+      "remaining_issues": [
+        "겹친 손가락 전체 수는 단정할 수 없음"
+      ]
+    }
+  ]
+}

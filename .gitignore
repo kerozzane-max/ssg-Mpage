@@ -1,0 +1,11 @@
+# Step-by-step HTML backups (duplicates of the main page, ~170MB)
+백업/중간단계/
+
+# OS / editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+
+# Consultation-record app: contains phone numbers and login code; keep off the remote until confirmed safe
+상담 기록 시스템*.html
